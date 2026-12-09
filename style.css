@@ -1,0 +1,436 @@
+:root {
+  /* Palet warna sesuai REFERENSI KF 2 */
+  --bg-light: #F2F3F5;
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-item: #F9FAFB;
+  --kf-navy: #003A76;
+  --kf-navy-hover: #002C5B;
+  --kf-coral: #DA6735;
+  --kf-amber: #D08531;
+  --kf-aqua: #87CFD7;
+  --kf-charcoal: #222426;
+  --text-dark: #22252A;
+  --text-muted: #686E76;
+  --border-soft: rgba(0, 58, 118, 0.12);
+  --shadow-card: 0 18px 44px rgba(0, 30, 66, 0.14);
+  --shadow-item: 0 4px 12px rgba(0, 30, 66, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-family: "Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Latar pita geometris & watermark foto apotek */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-watermark {
+  position: absolute;
+  inset: 0;
+  background: url("SAMPUL.jpeg") center / cover no-repeat;
+  filter: grayscale(100%);
+  opacity: 0.065;
+}
+
+.ribbon {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: clamp(95px, 21vw, 310px);
+}
+
+.ribbon-left {
+  left: 0;
+}
+
+.ribbon-right {
+  right: 0;
+}
+
+/* Pembungkus tengah (mobile-first untuk scan QR) */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 36px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 450px;
+  background: var(--surface-card);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+  padding: 18px 18px 24px;
+  animation: fadeUp 0.55s ease-out both;
+}
+
+/* Garis pita warna REFERENSI KF 2 di bagian atas kartu */
+.card-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  display: grid;
+  grid-template-columns: 4fr 2fr 1.6fr 1.2fr;
+}
+
+.stripe-navy {
+  background-color: var(--kf-navy);
+}
+
+.stripe-coral {
+  background-color: var(--kf-coral);
+}
+
+.stripe-amber {
+  background-color: var(--kf-amber);
+}
+
+.stripe-aqua {
+  background-color: var(--kf-aqua);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Sampul & Logo */
+.cover-section {
+  position: relative;
+  margin-top: 6px;
+  margin-bottom: 54px;
+}
+
+.cover-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 38, 82, 0.14);
+  background-color: #e6eaef;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.logo-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 3px solid var(--bg-light);
+  box-shadow: 0 8px 22px rgba(0, 58, 118, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Judul Apotik sesuai REFERENSI KF 2 */
+.brand-header {
+  text-align: center;
+  padding: 0 8px;
+  margin-bottom: 20px;
+}
+
+.brand-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--kf-navy);
+  padding-left: 0.34em;
+  margin-bottom: 4px;
+}
+
+.brand-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.65rem, 6.2vw, 2.05rem);
+  color: var(--kf-amber);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.brand-bold {
+  font-weight: 700;
+}
+
+.brand-light {
+  font-weight: 300;
+}
+
+.brand-subtitle {
+  margin-top: 5px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dark);
+  padding-left: 0.3em;
+}
+
+/* Daftar Kontak dengan ikon bulat oranye & charcoal */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  background-color: var(--surface-item);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text-dark);
+  box-shadow: var(--shadow-item);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-2px);
+  background-color: #ffffff;
+  border-color: var(--kf-amber);
+  box-shadow: 0 8px 20px rgba(0, 58, 118, 0.12);
+}
+
+.contact-item:active {
+  transform: scale(0.985);
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+.icon-amber {
+  background-color: var(--kf-amber);
+}
+
+.icon-charcoal {
+  background-color: var(--kf-charcoal);
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-label {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  overflow-wrap: anywhere;
+}
+
+.contact-arrow {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: var(--kf-navy);
+  opacity: 0.55;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.contact-item:hover .contact-arrow {
+  transform: translateX(2px);
+  opacity: 1;
+  color: var(--kf-coral);
+}
+
+/* Jam Operasional & Salam Penutup */
+.info-note {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.hours-badge {
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background-color: var(--kf-navy);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.closing-note {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--text-dark);
+}
+
+.closing-note strong {
+  font-weight: 700;
+}
+
+/* Bagian Download Aplikasi */
+.app-section {
+  margin-top: 18px;
+  padding: 16px 14px 4px;
+  border-top: 1px dashed rgba(0, 58, 118, 0.2);
+  text-align: center;
+}
+
+.app-title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--kf-navy);
+  margin-bottom: 12px;
+}
+
+.store-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.store-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background-color: var(--kf-navy);
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 58, 118, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.store-btn:hover {
+  background-color: var(--kf-navy-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(0, 58, 118, 0.28);
+}
+
+.store-btn:active {
+  transform: scale(0.98);
+}
+
+.store-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.store-copy {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+
+.store-sub {
+  font-size: 0.6rem;
+  opacity: 0.85;
+}
+
+.store-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Responsif untuk layar ponsel kecil */
+@media (max-width: 480px) {
+  .ribbon {
+    width: 68px;
+    opacity: 0.82;
+  }
+
+  .page-wrapper {
+    padding: 16px 12px 26px;
+  }
+
+  .card {
+    padding: 16px 14px 20px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 340px) {
+  .store-buttons {
+    grid-template-columns: 1fr;
+  }
+}
